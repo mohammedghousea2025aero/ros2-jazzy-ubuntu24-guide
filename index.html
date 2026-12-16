@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive beginner-friendly guide to install ROS 2 Jazzy on Ubuntu 24.04 MATE.">
+<title>ROS 2 Jazzy • Ubuntu 24.04 MATE Guide</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#17223a;--text:#e8eefb;--muted:#a6b3ca;--line:#2a3854;--accent:#68d5c5;--accent2:#8da8ff;--good:#75d69a;--warn:#f4c66a;--code:#080d18;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#20345c 0%,transparent 65%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1160px;margin:auto;padding:0 22px}
+header{padding:54px 0 34px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.76rem}
+h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.04;letter-spacing:-.045em;margin:14px 0}h1 span{color:var(--accent)}.lead{max-width:720px;color:var(--muted);font-size:1.12rem}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}.pill{border:1px solid var(--line);background:#ffffff08;border-radius:99px;padding:6px 12px;color:#dce8fb;font-size:.83rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:10px;font-weight:650;cursor:pointer}.btn.primary{background:var(--accent);color:#08201e;border-color:var(--accent)}.btn:hover{filter:brightness(1.08)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding-top:30px}.sidebar{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;background:#10182a;border:1px solid var(--line);border-radius:16px;padding:18px}.sidebar h3{margin:0 0 10px;font-size:.9rem;color:var(--muted)}.sidebar a{display:block;padding:7px 9px;border-radius:8px;color:#cbd7ec;font-size:.9rem}.sidebar a:hover{background:var(--panel2);text-decoration:none;color:white}
+.progressbox{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:15px;margin-bottom:22px}.progressrow{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}.bar{height:9px;background:#26344d;border-radius:99px;overflow:hidden;margin-top:10px}.bar>i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}
+section{scroll-margin-top:20px;margin:0 0 30px}.sectionhead{display:flex;align-items:center;gap:12px;margin-bottom:14px}.num{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#68d5c51c;color:var(--accent);font-weight:800}.sectionhead h2{font-size:1.45rem;margin:0;letter-spacing:-.02em}.card{background:linear-gradient(145deg,#151f34,#101827);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0;box-shadow:var(--shadow)}
+.step{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid #26334a}.step:last-child{border-bottom:0}.step input{width:18px;height:18px;accent-color:var(--accent);margin-top:5px}.step h3{font-size:1rem;margin:0 0 5px}.step p{margin:4px 0;color:var(--muted)}pre{position:relative;background:var(--code);border:1px solid #29364e;border-radius:12px;padding:16px;overflow:auto;color:#d9e6ff;font: .88rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;margin:12px 0 4px}pre code{white-space:pre}.copy{position:absolute;right:9px;top:9px;background:#25344d;border:1px solid #40516d;color:#e8eefb;border-radius:7px;padding:5px 9px;font-size:.75rem;cursor:pointer}.hint{border-left:3px solid var(--accent2);padding:10px 14px;background:#8da8ff12;color:#c7d5ef;border-radius:0 9px 9px 0;margin:12px 0}.warning{border-left-color:var(--warn);background:#f4c66a12}.success{color:var(--good)}details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:#ffffff05}summary{cursor:pointer;font-weight:700}details p{color:var(--muted)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:12px}.mini b{display:block;color:var(--accent);font-size:1.1rem}.muted{color:var(--muted)}footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);margin-top:30px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}@media(max-width:520px){.wrap{padding:0 14px}.card{padding:15px}.sidebar nav{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Robotics • Installation handbook</div>
+<h1>ROS 2 Jazzy <span>on Ubuntu 24.04</span></h1>
+<p class="lead">A practical, beginner-friendly guide for Ubuntu Noble with the MATE desktop. Install ROS 2, verify communication, run Turtlesim and create your first workspace.</p>
+<div class="pills"><span class="pill">ROS 2 Jazzy Jalisco</span><span class="pill">Ubuntu 24.04 LTS</span><span class="pill">MATE Desktop</span><span class="pill">APT installation</span></div>
+<div class="actions"><a class="btn primary" href="#start">Start installation ↓</a><a class="btn" href="https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html" target="_blank" rel="noopener">Official ROS instructions ↗</a><button class="btn" id="reset">Reset checklist</button></div>
+</div></header>
+<div class="wrap layout">
+<aside class="sidebar"><h3>GUIDE NAVIGATION</h3><nav>
+<a href="#start">Before you begin</a><a href="#locale">1 · Locale</a><a href="#repository">2 · ROS repository</a><a href="#install">3 · Install ROS 2</a><a href="#environment">4 · Environment</a><a href="#tools">5 · Dev tools</a><a href="#test">6 · Communication test</a><a href="#turtlesim">7 · Turtlesim</a><a href="#workspace">8 · Workspace</a><a href="#troubleshoot">Troubleshooting</a><a href="#next">Next steps</a>
+</nav></aside>
+<main>
+<div class="progressbox"><div class="progressrow"><strong>Your installation progress</strong><span id="count">0 / 18 complete</span></div><div class="bar"><i id="fill"></i></div><small class="muted">Tick each checkpoint as you complete it. Progress is saved in this browser.</small></div>
+<section id="start"><div class="sectionhead"><span class="num">00</span><h2>Before you begin</h2></div><div class="card">
+<div class="grid2"><div class="mini"><b>Ubuntu 24.04 LTS</b><span class="muted">Codename: Noble Numbat</span></div><div class="mini"><b>ROS 2 Jazzy</b><span class="muted">Supported Ubuntu release</span></div><div class="mini"><b>Internet + sudo</b><span class="muted">Required for APT installation</span></div><div class="mini"><b>8 GB RAM recommended</b><span class="muted">4 GB may work with limited performance</span></div></div>
+<div class="step"><input type="checkbox" data-check><div><h3>Check Ubuntu version</h3><pre><code>lsb_release -a</code></pre><p>Confirm the codename is <code>noble</code>.</p></div></div>
+<div class="step"><input type="checkbox" data-check><div><h3>Check CPU architecture</h3><pre><code>uname -m</code></pre><p>Typical Intel/AMD laptops show <code>x86_64</code>.</p></div></div>
+<div class="step"><input type="checkbox" data-check><div><h3>Update the operating system</h3><pre><code>sudo apt update
+sudo apt upgrade -y
+sudo apt install -y curl wget git software-properties-common locales</code></pre></div></div>
+</div></section>
+<section id="locale"><div class="sectionhead"><span class="num">01</span><h2>Configure UTF-8 locale</h2></div><div class="card">
+<p class="muted">ROS 2 expects a UTF-8-capable locale. If your current locale already supports UTF-8, you can still run these commands safely.</p>
+<div class="step"><input type="checkbox" data-check><div><h3>Generate and activate the locale</h3><pre><code>sudo locale-gen en_US en_US.UTF-8
+sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+export LANG=en_US.UTF-8
+locale</code></pre></div></div>
+</div></section>
+<section id="repository"><div class="sectionhead"><span class="num">02</span><h2>Add the official ROS 2 repository</h2></div><div class="card">
+<div class="step"><input type="checkbox" data-check><div><h3>Enable Ubuntu Universe</h3><pre><code>sudo apt install -y software-properties-common curl
+sudo add-apt-repository universe
+sudo apt update</code></pre></div></div>
+<div class="step"><input type="checkbox" data-check><div><h3>Download and install ros-apt-source</h3><pre><code>export ROS_APT_SOURCE_VERSION=$(curl -fsSL -o /dev/null -w '%{url_effective}' \
+  https://github.com/ros-infrastructure/ros-apt-source/releases/latest | awk -F/ '{print $NF}')
+
+curl -L -o /tmp/ros2-apt-source.deb \
+  "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo ${UBUNTU_CODENAME:-${VERSION_CODENAME}})_all.deb"
+
+sudo dpkg -i /tmp/ros2-apt-source.deb
+sudo apt update</code></pre><p>This package configures the ROS repository and signing keys.</p></div></div>
+</div></section>
+<section id="install"><div class="sectionhead"><span class="num">03</span><h2>Install ROS 2 Jazzy Desktop</h2></div><div class="card">
+<div class="step"><input type="checkbox" data-check><div><h3>Update and install Desktop</h3><pre><code>sudo apt upgrade -y
+sudo apt install -y ros-jazzy-desktop</code></pre><p>Desktop includes ROS, RViz, demos and tutorials. A smaller alternative is <code>ros-jazzy-ros-base</code> (without GUI tools).</p></div></div>
+<div class="step"><input type="checkbox" data-check><div><h3>Confirm the installation directory</h3><pre><code>ls /opt/ros/</code></pre><p>Expected directory: <code>jazzy</code>.</p></div></div>
+</div></section>
+<section id="environment"><div class="sectionhead"><span class="num">04</span><h2>Configure the ROS environment</h2></div><div class="card">
+<div class="step"><input type="checkbox" data-check><div><h3>Activate ROS in this terminal</h3><pre><code>source /opt/ros/jazzy/setup.bash
+echo "$ROS_DISTRO"</code></pre><p>Expected output: <code>jazzy</code>.</p></div></div>
+<div class="step"><input type="checkbox" data-check><div><h3>Automatically source ROS in new Bash terminals</h3><pre><code>grep -qxF 'source /opt/ros/jazzy/setup.bash' ~/.bashrc || \
+  echo 'source /opt/ros/jazzy/setup.bash' >> ~/.bashrc
+source ~/.bashrc</code></pre></div></div>
+</div></section>
+<section id="tools"><div class="sectionhead"><span class="num">05</span><h2>Install development tools</h2></div><div class="card">
+<div class="step"><input type="checkbox" data-check><div><h3>Install Colcon, Rosdep and ROS development tools</h3><pre><code>sudo apt update
+sudo apt install -y ros-dev-tools python3-colcon-common-extensions python3-rosdep</code></pre><p>If <code>ros-dev-tools</code> has dependency conflicts on a minimal install, inspect <code>/etc/apt/sources.list.d/ubuntu.sources</code> and ensure its Suites include <code>noble noble-updates noble-backports</code>. Do not overwrite the file blindly.</p></div></div>
+<div class="step"><input type="checkbox" data-check><div><h3>Initialize and update Rosdep</h3><pre><code>sudo rosdep init
+rosdep update</code></pre><p>If already initialized, skip <code>sudo rosdep init</code> and run <code>rosdep update</code>.</p></div></div>
+</div></section>
+<section id="test"><div class="sectionhead"><span class="num">06</span><h2>Test ROS 2 communication</h2></div><div class="card">
+<p><strong>Terminal 1 — publisher (talker)</strong></p><pre><code>source /opt/ros/jazzy/setup.bash
+ros2 run demo_nodes_cpp talker</code></pre>
+<p><strong>Terminal 2 — subscriber (listener)</strong></p><pre><code>source /opt/ros/jazzy/setup.bash
+ros2 run demo_nodes_py listener</code></pre>
+<div class="hint">Success looks like the talker publishing “Hello World” messages and the listener printing the messages it receives. Stop both with <code>Ctrl+C</code>.</div>
+<div class="step"><input type="checkbox" data-check><div><h3>Confirm both nodes communicate</h3><p>Check the output in both terminals.</p></div></div>
+</div></section>
+<section id="turtlesim"><div class="sectionhead"><span class="num">07</span><h2>Install and run Turtlesim</h2></div><div class="card">
+<div class="step"><input type="checkbox" data-check><div><h3>Install Turtlesim</h3><pre><code>sudo apt install -y ros-jazzy-turtlesim</code></pre></div></div>
+<div class="step"><input type="checkbox" data-check><div><h3>Launch the simulator (Terminal 1)</h3><pre><code>source /opt/ros/jazzy/setup.bash
+ros2 run turtlesim turtlesim_node</code></pre></div></div>
+<div class="step"><input type="checkbox" data-check><div><h3>Launch keyboard teleoperation (Terminal 2)</h3><pre><code>source /opt/ros/jazzy/setup.bash
+ros2 run turtlesim turtle_teleop_key</code></pre><p>Focus the teleoperation terminal and use the arrow keys.</p></div></div>
+</div></section>
+<section id="workspace"><div class="sectionhead"><span class="num">08</span><h2>Create your first workspace</h2></div><div class="card">
+<div class="step"><input type="checkbox" data-check><div><h3>Create the workspace and source directory</h3><pre><code>mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws</code></pre></div></div>
+<div class="step"><input type="checkbox" data-check><div><h3>Build the workspace</h3><pre><code>source /opt/ros/jazzy/setup.bash
+colcon build</code></pre></div></div>
+<div class="step"><input type="checkbox" data-check><div><h3>Source the workspace</h3><pre><code>source ~/ros2_ws/install/setup.bash</code></pre><p>Optional: add this source command to <code>~/.bashrc</code> only after a successful build. Remove/comment it if you delete the workspace's <code>install/</code> directory.</p></div></div>
+</div></section>
+<section id="troubleshoot"><div class="sectionhead"><span class="num">!</span><h2>Troubleshooting</h2></div><div class="card">
+<details><summary>APT shows NO_PUBKEY for Espressif EIM</summary>
+<p>This is a signature-key warning for the Espressif EIM repository. It is separate from ROS 2. Install the current official EIM signing key and source configuration:</p>
+<pre><code>sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://dl.espressif.com/dl/eim/eim.gpg \
+  -o /etc/apt/keyrings/eim.gpg
+sudo chmod 0644 /etc/apt/keyrings/eim.gpg
+sudo curl -fsSL https://dl.espressif.com/dl/eim/eim.sources \
+  -o /etc/apt/sources.list.d/espressif.sources</code></pre>
+<p>Inspect old entries:</p><pre><code>grep -Rni "dl.espressif.com/dl/eim" \
+  /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null</code></pre>
+<p>If the old <code>espressif.list</code> points to the same repository, back it up and disable that duplicate source:</p><pre><code>sudo mv /etc/apt/sources.list.d/espressif.list \
+  /etc/apt/sources.list.d/espressif.list.disabled
+sudo apt update</code></pre>
+<p>Run the <code>mv</code> only if that exact old file exists. Do not disable signature checking or use <code>trusted=yes</code> as a security workaround. <a href="https://docs.espressif.com/projects/idf-im-ui/en/latest/" target="_blank" rel="noopener">Espressif EIM docs</a>.</p>
+</details>
+<details><summary>ros2: command not found</summary><pre><code>source /opt/ros/jazzy/setup.bash
+ros2 --help</code></pre><p>If setup.bash does not exist, check <code>ls /opt/ros/</code> and install <code>ros-jazzy-desktop</code>.</p></details>
+<details><summary>ROS_DISTRO is empty</summary><pre><code>source /opt/ros/jazzy/setup.bash
+echo "$ROS_DISTRO"</code></pre></details>
+<details><summary>Talker and listener cannot communicate</summary><ul><li>Source ROS in both terminals.</li><li>Run both nodes on the same computer for the first test.</li><li>Check network isolation, firewall and ROS domain settings.</li></ul></details>
+<details><summary>rosdep is already initialized</summary><p>Skip <code>sudo rosdep init</code> and run <code>rosdep update</code>.</p></details>
+</div></section>
+<section id="next"><div class="sectionhead"><span class="num">→</span><h2>Where to go next</h2></div><div class="card">
+<p>After ROS 2 works, continue with ESP32 and micro-ROS:</p><ol><li>Install/configure ESP-IDF.</li><li>Build the micro-ROS Agent in a ROS 2 workspace.</li><li>Build the micro-ROS ESP-IDF component for ESP32.</li><li>Connect ESP32 to the host using serial or Wi-Fi transport.</li><li>Exchange sensor and motor-control messages.</li></ol>
+<div class="hint warning">ROS 2 installation alone does not install micro-ROS or configure ESP32 firmware. Those are separate development steps.</div>
+<h3>Official documentation</h3><ul><li><a href="https://docs.ros.org/en/jazzy/" target="_blank" rel="noopener">ROS 2 Jazzy documentation</a></li><li><a href="https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html" target="_blank" rel="noopener">Ubuntu APT installation</a></li><li><a href="https://docs.ros.org/en/jazzy/Tutorials.html" target="_blank" rel="noopener">ROS 2 tutorials</a></li><li><a href="https://docs.espressif.com/projects/idf-im-ui/en/latest/" target="_blank" rel="noopener">Espressif EIM documentation</a></li><li><a href="https://micro.vulcanexus.org/" target="_blank" rel="noopener">micro-ROS documentation</a></li></ul>
+</div></section>
+</main></div>
+<footer><div class="wrap">ROS 2 Jazzy • Ubuntu 24.04 Noble • MATE Desktop<br><small>Community learning documentation. Always verify commands against official documentation for your system.</small></div></footer>
+<script>
+const boxes=[...document.querySelectorAll('[data-check]')], key='ros2-jazzy-guide-progress-v1';
+function refresh(){const n=boxes.filter(b=>b.checked).length;document.querySelector('#count').textContent=`${n} / ${boxes.length} complete`;document.querySelector('#fill').style.width=(n/boxes.length*100)+'%';try{localStorage.setItem(key,JSON.stringify(boxes.map(b=>b.checked)))}catch(e){}}
+try{const saved=JSON.parse(localStorage.getItem(key)||'[]');boxes.forEach((b,i)=>b.checked=!!saved[i])}catch(e){}
+boxes.forEach(b=>b.addEventListener('change',refresh));refresh();
+document.querySelector('#reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);refresh()});
+document.querySelectorAll('pre').forEach(pre=>{const btn=document.createElement('button');btn.className='copy';btn.textContent='Copy';btn.type='button';btn.addEventListener('click',async()=>{const txt=pre.querySelector('code')?.innerText||pre.innerText;try{await navigator.clipboard.writeText(txt);btn.textContent='Copied!'}catch(e){btn.textContent='Select code'}setTimeout(()=>btn.textContent='Copy',1400)});pre.appendChild(btn)});
+</script>
+</body></html>
